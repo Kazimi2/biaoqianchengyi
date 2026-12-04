@@ -146,7 +146,7 @@ test('桌面端：首位贵族完整走访、19 刀、20 标签、定型、刷�
   await expect(page.locator('.archive-garment .garment-region')).toHaveCount(20);
   await expect(page.locator('.readonly-stamp')).toContainText('已定型');
   await page.getByRole('button', { name: /返回/ }).first().click();
-  await page.getByRole('button', { name: /重新走访/ }).click();
+  await page.locator('.npc-card').nth(0).getByRole('button', { name: /接受请柬/ }).click();
   await expect(page.locator('.impression-word[aria-pressed="true"]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
